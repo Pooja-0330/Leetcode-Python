@@ -1,14 +1,11 @@
 class Solution:
     def matrixReshape(self, mat: List[List[int]], r: int, c: int) -> List[List[int]]:
-        res=[]
         m=len(mat)
         n=len(mat[0])
+        res=[[0]*c for i in range(r)]
         if m*n!=r*c:
             return mat
-        for i in range(m):
-            for j in range(n):
-                res.append(mat[i][j])
-        temp=[]
-        for i in range(0,r*c,c):
-            temp.append(res[i:i+c])
-        return temp
+        else:
+            for i in range(m*n):
+                res[i//c][i%c]=mat[i//n][i%n]
+        return res
